@@ -63,9 +63,13 @@ jobs:
           name: helm-artifacts
           path: ${{ github.workspace }}/helm-charts
 
+
   docker-ci:
     name: Build and Push Image
     runs-on: ubuntu-latest
+    environment: development
+
+
     if: ${{ github.event_name == 'push' }}
     needs: python-ci
     steps:
