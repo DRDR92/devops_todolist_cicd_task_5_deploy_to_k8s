@@ -1,3 +1,5 @@
+# Empty passwords are placeholders: real values come from GitHub
+# environment secrets via --set-string in .github/workflows/deploy.yml
 mysql:
   secrets:
     MYSQL_ROOT_PASSWORD: ""
@@ -18,6 +20,7 @@ todoapp:
       memory: "256Mi"
       cpu: "150m"
 
+  # SECRET_KEY and DB_PASSWORD are injected from environment secrets at deploy time
   secrets:
     SECRET_KEY: ""
     DB_NAME: app_db
